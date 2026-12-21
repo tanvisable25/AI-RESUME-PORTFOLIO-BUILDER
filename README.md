@@ -16,15 +16,22 @@ A modern, responsive web application that helps users create professional resume
 
 ## 🛠️ Technologies Used
 
-- HTML5
-- CSS3
-- JavaScript
-- Local Storage
-- Gemini/OpenAI API integration (optional)
+HTML5 – Website structure
 
-## 🌐 Live Demo
+CSS3 – Styling and responsive design
 
-Coming soon.
+JavaScript – Application functionality
+
+Google Antigravity – AI-powered development environment used to build and develop the application
+
+Gemini / OpenAI API – Optional AI integration for content improvement
+
+Local Storage – Saving user data in the browser
+
+GitHub – Version control and project hosting
+
+GitHub Pages – Website deployment
+
 
 ## 📂 Project Structure
 
