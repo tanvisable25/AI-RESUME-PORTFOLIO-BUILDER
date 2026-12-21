@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume &amp; Portfolio Builder — Craft Standout Careers in Plain English</title>
+  <meta name="description" content="Create a polished, ATS-friendly resume and a personal portfolio webpage just by describing your experience in plain English." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav" id="topNav">
+    <div class="nav-inner">
+      <button class="brand" data-nav="landing" type="button" aria-label="Go to home">
+        <span class="brand-mark" id="brandMarkIcon"></span>
+        <span class="brand-text">
+          <strong>AI Resume</strong><span class="brand-amp">&amp;</span><span>Portfolio</span>
+        </span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-link active" data-nav="landing" type="button">Overview</button>
+        <button class="nav-link" data-nav="builder" type="button">Resume Builder</button>
+        <button class="nav-link" data-nav="portfolio" type="button">Portfolio View</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm hide-mobile" id="navAiSettingsBtn" type="button" title="AI Engine Settings">
+          <span class="btn-icon" data-icon="sliders"></span>
+          <span>AI Mode</span>
+        </button>
+        <button class="btn btn-secondary btn-sm hide-xs" id="navPreviewBtn" type="button">
+          <span class="btn-icon" data-icon="eye"></span>
+          <span>Preview Resume</span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="navDownloadBtn" type="button">
+          <span class="btn-icon" data-icon="download"></span>
+          <span>Download Resume</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
+          <span data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <button class="mobile-nav-link" data-nav="landing" type="button">Overview</button>
+      <button class="mobile-nav-link" data-nav="builder" type="button">Resume Builder</button>
+      <button class="mobile-nav-link" data-nav="portfolio" type="button">Portfolio View</button>
+      <div class="mobile-menu-divider"></div>
+      <button class="mobile-nav-link" id="mobileAiSettingsBtn" type="button">AI Engine Settings</button>
+      <button class="mobile-nav-link" id="mobilePreviewBtn" type="button">Preview Resume</button>
+      <button class="mobile-nav-link accent" id="mobileDownloadBtn" type="button">Download Resume PDF</button>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="appMain">
+    <!-- ==================== LANDING VIEW ==================== -->
+    <section class="view view-landing active" id="view-landing" aria-label="Landing Page">
+      <div class="container hero">
+        <div class="hero-copy reveal-in">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span class="btn-icon" data-icon="sparkle"></span>
+            <span>Write in plain English — get a resume &amp; portfolio instantly</span>
+          </div>
+          <h1 class="hero-title">
+            Turn your story into a <span class="gradient-text">job-winning resume</span> and live portfolio.
+          </h1>
+          <p class="hero-subtitle">
+            Skip awkward formatting and blank-page stress. Fill out a guided step-by-step form in everyday language — our AI engine polishes every bullet, builds an ATS-ready PDF resume, and generates your personal portfolio website automatically.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" id="heroStartBtn" type="button">
+              <span>Edit My Resume</span>
+              <span class="btn-icon" data-icon="arrowRight"></span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="heroPreviewBtn" type="button">
+              <span class="btn-icon" data-icon="eye"></span>
+              <span>Preview Resume</span>
+            </button>
+            <button class="btn btn-ghost btn-lg" id="heroPortfolioBtn" type="button">
+              <span class="btn-icon" data-icon="globe"></span>
+              <span>View My Portfolio</span>
+            </button>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item"><span data-icon="check"></span> 4 designer templates</div>
+            <div class="trust-item"><span data-icon="check"></span> Real downloadable PDF</div>
+            <div class="trust-item"><span data-icon="check"></span> Works offline &amp; private</div>
+          </div>
+        </div>
+
+        <!-- Floating Interactive Hero Preview Card -->
+        <div class="hero-visual reveal-in delay-2">
+          <div class="hero-mockup-frame">
+            <div class="mockup-bar">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-url">ai-resume-builder / live-preview</div>
+              <div class="mockup-pill">ATS 94</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-transform-card">
+                <div class="transform-label">
+                  <span class="chip chip-muted">Plain English Input</span>
+                </div>
+                <p class="transform-raw">“automated excel reports and macros at work so we didn't have to do them manually”</p>
+                <div class="transform-arrow">
+                  <span data-icon="wand"></span>
+                  <span>AI Polished</span>
+                </div>
+                <p class="transform-polished">
+                  “Reduced manual reporting effort by 26% by automating Excel-based workflows and macros, and improved delivery efficiency by 20% by streamlining the extraction-to-reporting process.”
+                </p>
+              </div>
+              <div class="mockup-mini-resume" id="heroMiniResume">
+                <div class="mini-header">
+                  <div class="mini-name"></div>
+                  <div class="mini-role"></div>
+                </div>
+                <div class="mini-line w90"></div>
+                <div class="mini-line w75"></div>
+                <div class="mini-divider"></div>
+                <div class="mini-section-title"></div>
+                <div class="mini-grid">
+                  <div class="mini-chip"></div>
+                  <div class="mini-chip"></div>
+                  <div class="mini-chip"></div>
+                  <div class="mini-chip"></div>
+                </div>
+                <div class="mini-divider"></div>
+                <div class="mini-line w85"></div>
+                <div class="mini-line w65"></div>
+                <div class="mini-line w80"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-badge fb-1">
+            <span class="fb-icon emerald" data-icon="shieldCheck"></span>
+            <div>
+              <strong>ATS Ready</strong>
+              <small>Vector PDF text</small>
+            </div>
+          </div>
+          <div class="floating-badge fb-2">
+            <span class="fb-icon indigo" data-icon="globe"></span>
+            <div>
+              <strong>Portfolio Synced</strong>
+              <small>Export as HTML</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <section class="section container">
+        <div class="section-head reveal-scroll">
+          <span class="section-eyebrow">Simple 3-Step Workflow</span>
+          <h2>From messy notes to hired-ready presence</h2>
+          <p>Everything stays in sync. Update one project or skill and both your resume PDF and portfolio website update immediately.</p>
+        </div>
+
+        <div class="steps-showcase">
+          <article class="feature-step reveal-scroll">
+            <div class="step-num">01</div>
+            <div class="feature-icon-box indigo"><span data-icon="fileText"></span></div>
+            <h3>Write in Plain English</h3>
+            <p>Answer simple step-by-step prompts about your education, skills, experience, projects, certifications, and achievements.</p>
+          </article>
+          <article class="feature-step reveal-scroll delay-1">
+            <div class="step-num">02</div>
+            <div class="feature-icon-box cyan"><span data-icon="wand"></span></div>
+            <h3>AI Polish &amp; Templates</h3>
+            <p>Convert casual notes into quantified action-verb bullets, pick from 4 sleek templates, check your ATS score, and regenerate any section.</p>
+          </article>
+          <article class="feature-step reveal-scroll delay-2">
+            <div class="step-num">03</div>
+            <div class="feature-icon-box emerald"><span data-icon="download"></span></div>
+            <h3>Export PDF &amp; Portfolio</h3>
+            <p>Download a crisp, selectable vector PDF resume and instantly publish or export your responsive personal portfolio webpage.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Features Bento Grid -->
+      <section class="section container">
+        <div class="section-head reveal-scroll">
+          <span class="section-eyebrow">Built for Modern Candidates</span>
+          <h2>Everything you need in one minimal workspace</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal-scroll">
+            <div class="bento-tag">AI Suggestions &amp; Diff Studio</div>
+            <h3>Rewrite, strengthen, and regenerate with full control</h3>
+            <p>Switch summary tones between Impact-Driven, Executive, Technical, and Concise. Review side-by-side AI diffs and approve only the edits you love.</p>
+            <div class="tone-pills-demo">
+              <span class="demo-pill active">Impact-Driven</span>
+              <span class="demo-pill">Executive</span>
+              <span class="demo-pill">Technical</span>
+              <span class="demo-pill">Concise</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal-scroll delay-1">
+            <div class="feature-icon-box indigo"><span data-icon="palette"></span></div>
+            <h3>4 Designer Templates</h3>
+            <p>Switch seamlessly between Modern Minimal, Executive Classic, Tech Split, and Product Editorial with zero data loss.</p>
+          </article>
+
+          <article class="bento-card reveal-scroll">
+            <div class="feature-icon-box emerald"><span data-icon="zap"></span></div>
+            <h3>Instant ATS Scorecard</h3>
+            <p>Live feedback checks action verbs, measurable outcomes, contact clarity, and missing target-role skills.</p>
+          </article>
+
+          <article class="bento-card bento-wide reveal-scroll delay-1">
+            <div class="bento-tag emerald-tag">Zero Setup Portfolio</div>
+            <h3>One profile, two outputs: PDF Resume + Portfolio Website</h3>
+            <p>Automatically turns your About Me, Skills, Projects, Experience, and Contact info into an animated portfolio page — complete with 3 themes and one-click standalone HTML download.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Active Profile Quick-Start Strip -->
+      <section class="section container">
+        <div class="persona-banner reveal-scroll">
+          <div>
+            <span class="section-eyebrow">Active Profile Loaded</span>
+            <h2>Tanvi Sable’s Resume &amp; Portfolio</h2>
+            <p>Your real experience, BI &amp; analytics skills, projects, certifications, and education are loaded and ready to edit, preview, export as PDF, or view as a live portfolio.</p>
+          </div>
+          <div class="persona-cards" id="landingPersonaCards"></div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section container cta-section">
+        <div class="cta-box reveal-scroll">
+          <h2>Ready to share your story?</h2>
+          <p>Review, polish, and download your resume PDF or export your personal portfolio site anytime.</p>
+          <div class="cta-buttons">
+            <button class="btn btn-primary btn-lg" id="footerStartBtn" type="button">
+              <span class="btn-icon" data-icon="sparkle"></span>
+              <span>Open Resume Editor</span>
+            </button>
+            <button class="btn btn-white btn-lg" id="footerDownloadBtn" type="button">
+              <span class="btn-icon" data-icon="download"></span>
+              <span>Download Resume PDF</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p><strong>AI Resume &amp; Portfolio Builder</strong> — Your data stays saved locally in your browser.</p>
+          <div class="footer-links">
+            <button type="button" data-nav="builder">Builder</button>
+            <button type="button" data-nav="portfolio">Portfolio</button>
+            <button type="button" id="footerAiSettingsBtn">AI Settings</button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== BUILDER VIEW ==================== -->
+    <section class="view view-builder" id="view-builder" aria-label="Resume Builder Workspace">
+      <!-- Builder Sub-toolbar -->
+      <div class="builder-toolbar">
+        <div class="toolbar-left">
+          <div class="persona-switcher">
+            <label for="personaSelect" class="sr-only">Active profile</label>
+            <select id="personaSelect" class="select-compact" title="Restore or switch active profile">
+              <option value="tanvi">Profile: Tanvi Sable</option>
+              <option value="custom" disabled>Custom Profile</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost btn-xs" id="clearDataBtn" type="button" title="Start from a blank form">
+            <span class="btn-icon" data-icon="rotateCcw"></span>
+            <span>Clear Form</span>
+          </button>
+          <span class="autosave-pill" id="autosavePill">
+            <span class="save-dot"></span>
+            Saved locally
+          </span>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="btn btn-ai btn-sm" id="toolbarAiStudioBtn" type="button">
+            <span class="btn-icon" data-icon="wand"></span>
+            <span>AI Regenerate</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="toolbarPortfolioBtn" type="button">
+            <span class="btn-icon" data-icon="globe"></span>
+            <span>Portfolio</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="toolbarPreviewBtn" type="button">
+            <span class="btn-icon" data-icon="eye"></span>
+            <span>Preview Resume</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="toolbarDownloadBtn" type="button">
+            <span class="btn-icon" data-icon="download"></span>
+            <span>Download Resume</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Switcher (Edit / Live Preview) -->
+      <div class="mobile-builder-tabs" role="tablist">
+        <button class="mb-tab active" data-mb-tab="edit" role="tab" type="button">
+          <span data-icon="fileText"></span> Form Steps
+        </button>
+        <button class="mb-tab" data-mb-tab="preview" role="tab" type="button">
+          <span data-icon="eye"></span> Live Resume
+        </button>
+      </div>
+
+      <div class="builder-layout" id="builderLayout">
+        <!-- Left Pane: Step-by-step Form -->
+        <div class="builder-form-pane" id="builderFormPane">
+          <!-- Stepper -->
+          <div class="stepper-wrap">
+            <div class="stepper-progress-track">
+              <div class="stepper-progress-fill" id="stepperProgressFill"></div>
+            </div>
+            <div class="stepper-list" id="stepperList" role="tablist" aria-label="Resume Builder Steps"></div>
+          </div>
+
+          <!-- Active Step Card -->
+          <div class="step-card" id="stepCard">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+
+          <!-- Step Navigation Footer -->
+          <div class="step-footer">
+            <button class="btn btn-secondary" id="prevStepBtn" type="button">
+              <span class="btn-icon" data-icon="chevronLeft"></span>
+              <span>Previous</span>
+            </button>
+            <div class="step-counter" id="stepCounter">Step 1 of 7</div>
+            <button class="btn btn-primary" id="nextStepBtn" type="button">
+              <span>Next Step</span>
+              <span class="btn-icon" data-icon="chevronRight"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Pane: Live Resume Preview & Template Strip -->
+        <aside class="builder-preview-pane" id="builderPreviewPane" aria-label="Live Resume Preview">
+          <div class="preview-controls">
+            <div class="template-mini-tabs" id="templateMiniTabs"></div>
+            <div class="preview-zoom-controls">
+              <button class="icon-btn-sm" id="zoomOutBtn" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+              <span class="zoom-readout" id="zoomReadout">Fit</span>
+              <button class="icon-btn-sm" id="zoomInBtn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+
+          <div class="ats-mini-bar" id="atsMiniBar">
+            <div class="ats-score-ring-wrap">
+              <div class="ats-badge" id="atsScoreBadge">0</div>
+              <div>
+                <strong>ATS Score</strong>
+                <small id="atsScoreHint">Analyzing...</small>
+              </div>
+            </div>
+            <button class="btn btn-ai btn-xs" id="quickPolishBtn" type="button">
+              <span class="btn-icon" data-icon="sparkle"></span>
+              <span>Boost with AI</span>
+            </button>
+          </div>
+
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-sheet-scaler" id="previewSheetScaler">
+              <div class="resume-sheet-host" id="liveResumeHost"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Sticky Mobile Action Bar -->
+      <div class="mobile-sticky-bar">
+        <button class="btn btn-secondary" id="mobileBarPreviewBtn" type="button">
+          <span class="btn-icon" data-icon="eye"></span>
+          <span>Preview</span>
+        </button>
+        <button class="btn btn-primary" id="mobileBarDownloadBtn" type="button">
+          <span class="btn-icon" data-icon="download"></span>
+          <span>Download PDF</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO VIEW ==================== -->
+    <section class="view view-portfolio" id="view-portfolio" aria-label="Personal Portfolio Webpage">
+      <div class="portfolio-toolbar">
+        <div class="pt-left">
+          <button class="btn btn-ghost btn-sm" data-nav="builder" type="button">
+            <span class="btn-icon" data-icon="chevronLeft"></span>
+            <span>Back to Editor</span>
+          </button>
+          <span class="pt-badge">Auto-synced from your resume</span>
+        </div>
+        <div class="pt-right">
+          <div class="theme-pills" id="portfolioThemePills">
+            <button type="button" class="theme-pill active" data-p-theme="light">Light</button>
+            <button type="button" class="theme-pill" data-p-theme="dark">Midnight</button>
+            <button type="button" class="theme-pill" data-p-theme="editorial">Editorial</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="exportPortfolioHtmlBtn" type="button">
+            <span class="btn-icon" data-icon="externalLink"></span>
+            <span>Export HTML</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="portfolioDownloadPdfBtn" type="button">
+            <span class="btn-icon" data-icon="download"></span>
+            <span>Download Resume</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="portfolioMount" class="portfolio-mount theme-light"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FULL RESUME PREVIEW MODAL ==================== -->
+  <div class="modal-backdrop" id="previewModal" hidden aria-modal="true" role="dialog" aria-labelledby="previewModalTitle">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3 id="previewModalTitle">Resume Preview</h3>
+          <p class="modal-sub">Select a template, inspect your final layout, or download as a crisp PDF.</p>
+        </div>
+        <div class="modal-header-actions">
+          <div class="template-mini-tabs" id="modalTemplateTabs"></div>
+          <button class="btn btn-secondary btn-sm" id="modalPrintBtn" type="button">
+            <span>Print</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="modalDownloadBtn" type="button">
+            <span class="btn-icon" data-icon="download"></span>
+            <span>Download Resume</span>
+          </button>
+          <button class="icon-btn" id="closePreviewModal" type="button" aria-label="Close preview">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body preview-modal-body">
+        <div class="modal-resume-frame" id="modalResumeHost"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AI REGENERATE & DIFF STUDIO MODAL ==================== -->
+  <div class="modal-backdrop" id="aiModal" hidden aria-modal="true" role="dialog" aria-labelledby="aiModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="aiModalTitle">AI Resume Polish &amp; Regenerate Studio</h3>
+          <p class="modal-sub" id="aiModalSub">Compare your original phrasing with AI-upgraded, ATS-friendly alternatives.</p>
+        </div>
+        <button class="icon-btn" id="closeAiModal" type="button" aria-label="Close AI studio">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="aiModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="aiRegenerateAgainBtn" type="button">
+          <span class="btn-icon" data-icon="refresh"></span>
+          <span>Regenerate Variants</span>
+        </button>
+        <div class="modal-footer-right">
+          <button class="btn btn-secondary" id="aiCancelBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="aiApplySelectedBtn" type="button">
+            <span class="btn-icon" data-icon="check"></span>
+            <span>Apply Selected Changes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AI SETTINGS / BACKUP MODAL ==================== -->
+  <div class="modal-backdrop" id="settingsModal" hidden aria-modal="true" role="dialog" aria-labelledby="settingsModalTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <h3 id="settingsModalTitle">AI Engine &amp; Data Settings</h3>
+          <p class="modal-sub">Built-in Smart Engine works offline with zero setup. Optionally connect your own API key.</p>
+        </div>
+        <button class="icon-btn" id="closeSettingsModal" type="button" aria-label="Close settings">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body settings-body">
+        <div class="setting-card">
+          <div class="setting-card-head">
+            <span class="setting-status-dot green"></span>
+            <strong>Built-in Smart AI Engine (Active by default)</strong>
+          </div>
+          <p>Transforms plain English into strong action-verb bullets, adjusts summary tone, computes ATS scores, and suggests missing skills — 100% locally in your browser with no data leaving your device.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="aiProviderSelect">Optional Live LLM Provider</label>
+          <select id="aiProviderSelect" class="input">
+            <option value="builtin">Built-in Smart Engine (Offline &amp; Free)</option>
+            <option value="gemini">Google Gemini API (Your API Key)</option>
+            <option value="openai">OpenAI API (Your API Key)</option>
+          </select>
+        </div>
+        <div class="form-group" id="apiKeyGroup" hidden>
+          <label for="aiApiKeyInput">API Key (stored only in your browser localStorage)</label>
+          <input type="password" id="aiApiKeyInput" class="input" placeholder="Paste your API key here..." autocomplete="off" />
+          <small class="field-hint">If a live request fails or is offline, the app gracefully falls back to the Built-in Smart Engine.</small>
+        </div>
+
+        <div class="settings-divider"></div>
+        <h4 class="settings-section-title">Backup &amp; Restore Profile</h4>
+        <div class="settings-btn-row">
+          <button class="btn btn-secondary btn-sm" id="exportJsonBtn" type="button">
+            <span class="btn-icon" data-icon="download"></span>
+            <span>Export JSON Backup</span>
+          </button>
+          <label class="btn btn-secondary btn-sm file-btn">
+            <span class="btn-icon" data-icon="upload"></span>
+            <span>Import JSON</span>
+            <input type="file" id="importJsonInput" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="field-hint">Preferences save automatically</span>
+        <button class="btn btn-primary" id="saveSettingsBtn" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Dedicated Print Mount (only shown during browser Print) -->
+  <div id="printMount" class="print-mount" aria-hidden="true"></div>
+
+  <!-- Scripts (ordered so they work cleanly both on file:// and http://) -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/pdf-export.js"></script>
+  <script src="js/portfolio-renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
